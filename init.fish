@@ -1,5 +1,5 @@
-if command -sq zoxide
-    zoxide init fish | source
+if command -sq navigator
+    navigator init fish | source
 else
-    echo 'zoxide: command not found, please install it from https://github.com/ajeetdsouza/zoxide'
+    echo 'navigator: command not found, please install it from https://github.com/kchepsoo/navigator'
 end

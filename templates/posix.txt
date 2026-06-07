@@ -4,7 +4,7 @@
 # shellcheck shell=sh
 
 {{ section }}
-# Utility functions for zoxide.
+# Utility functions for navigator.
 #
 
 # pwd based on the value of _ZO_RESOLVE_SYMLINKS.
@@ -17,28 +17,28 @@
 {%- if cfg!(windows) %}
 if \command -v cygpath >/dev/null
 then
-  __zoxide_pwd() {
+  __navigator_pwd() {
     \command cygpath -w "$({{ pwd }})"
   }
 else
-  __zoxide_pwd() {
+  __navigator_pwd() {
     {{ pwd }}
   }
 fi
 {%- else %}
-__zoxide_pwd() {
+__navigator_pwd() {
     {{ pwd }}
 }
 {%- endif %}
 
 # cd + custom logic based on the value of _ZO_ECHO.
-__zoxide_cd() {
+__navigator_cd() {
     # shellcheck disable=SC2164
-    \command cd "$@" {%- if echo %} && __zoxide_pwd {%- endif %}
+    \command cd "$@" {%- if echo %} && __navigator_pwd {%- endif %}
 }
 
 {{ section }}
-# Hook configuration for zoxide.
+# Hook configuration for navigator.
 #
 
 {% match hook %}
@@ -47,33 +47,33 @@ __zoxide_cd() {
 
 {%- when InitHook::Prompt -%}
 # Hook to add new entries to the database.
-__zoxide_hook() {
-    \command zoxide add -- "$(__zoxide_pwd || \command true)"
+__navigator_hook() {
+    \command navigator add -- "$(__navigator_pwd || \command true)"
 }
 
 # Initialize hook.
-if [ "${PS1:=}" = "${PS1#*\$(__zoxide_hook)}" ]; then
-    PS1="${PS1}\$(__zoxide_hook)"
+if [ "${PS1:=}" = "${PS1#*\$(__navigator_hook)}" ]; then
+    PS1="${PS1}\$(__navigator_hook)"
 fi
 
 # Report common issues.
-__zoxide_doctor() {
+__navigator_doctor() {
 {%- if hook != InitHook::Prompt %}
     return 0
 {%- else %}
     [ "${_ZO_DOCTOR:-1}" -eq 0 ] && return 0
     case "${PS1:-}" in
-    *__zoxide_hook*) return 0 ;;
+    *__navigator_hook*) return 0 ;;
     *) ;;
     esac
 
     _ZO_DOCTOR=0
     \command printf '%s\n' \
-        'zoxide: detected a possible configuration issue.' \
-        'Please ensure that zoxide is initialized right at the end of your shell configuration file.' \
+        'navigator: detected a possible configuration issue.' \
+        'Please ensure that navigator is initialized right at the end of your shell configuration file.' \
         '' \
         'If the issue persists, consider filing an issue at:' \
-        'https://github.com/ajeetdsouza/zoxide/issues' \
+        'https://github.com/kchepsoo/navigator/issues' \
         '' \
         'Disable this message by setting _ZO_DOCTOR=0.' \
         '' >&2
@@ -82,45 +82,45 @@ __zoxide_doctor() {
 
 {%- when InitHook::Pwd -%}
 \command printf "%s\n%s\n" \
-    "zoxide: PWD hooks are not supported on POSIX shells." \
-    "        Use 'zoxide init posix --hook prompt' instead."
+    "navigator: PWD hooks are not supported on POSIX shells." \
+    "        Use 'navigator init posix --hook prompt' instead."
 
 {%- endmatch %}
 
 {{ section }}
-# When using zoxide with --no-cmd, alias these internal functions as desired.
+# When using navigator with --no-cmd, alias these internal functions as desired.
 #
 
 # Jump to a directory using only keywords.
-__zoxide_z() {
-    __zoxide_doctor
+__navigator_z() {
+    __navigator_doctor
 
     if [ "$#" -eq 0 ]; then
-        __zoxide_cd ~
+        __navigator_cd ~
     elif [ "$#" -eq 1 ] && [ "$1" = '-' ]; then
         if [ -n "${OLDPWD}" ]; then
-            __zoxide_cd "${OLDPWD}"
+            __navigator_cd "${OLDPWD}"
         else
             # shellcheck disable=SC2016
-            \command printf 'zoxide: $OLDPWD is not set'
+            \command printf 'navigator: $OLDPWD is not set'
             return 1
         fi
     elif [ "$#" -eq 1 ] && [ -d "$1" ]; then
-        __zoxide_cd "$1"
+        __navigator_cd "$1"
     else
-        __zoxide_result="$(\command zoxide query --exclude "$(__zoxide_pwd || \command true)" -- "$@")" &&
-            __zoxide_cd "${__zoxide_result}"
+        __navigator_result="$(\command navigator query --exclude "$(__navigator_pwd || \command true)" -- "$@")" &&
+            __navigator_cd "${__navigator_result}"
     fi
 }
 
 # Jump to a directory using interactive search.
-__zoxide_zi() {
-    __zoxide_doctor
-    __zoxide_result="$(\command zoxide query --interactive -- "$@")" && __zoxide_cd "${__zoxide_result}"
+__navigator_zi() {
+    __navigator_doctor
+    __navigator_result="$(\command navigator query --interactive -- "$@")" && __navigator_cd "${__navigator_result}"
 }
 
 {{ section }}
-# Commands for zoxide. Disable these using --no-cmd.
+# Commands for navigator. Disable these using --no-cmd.
 #
 
 {%- match cmd %}
@@ -128,12 +128,12 @@ __zoxide_zi() {
 
 \command unalias {{cmd}} >/dev/null 2>&1 || \true
 {{cmd}}() {
-    __zoxide_z "$@"
+    __navigator_z "$@"
 }
 
 \command unalias {{cmd}}i >/dev/null 2>&1 || \true
 {{cmd}}i() {
-    __zoxide_zi "$@"
+    __navigator_zi "$@"
 }
 
 {%- when None %}
@@ -143,6 +143,6 @@ __zoxide_zi() {
 {%- endmatch %}
 
 {{ section }}
-# To initialize zoxide, add this to your configuration:
+# To initialize navigator, add this to your configuration:
 #
-# eval "$(zoxide init posix --hook prompt)"
+# eval "$(navigator init posix --hook prompt)"
