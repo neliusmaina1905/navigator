@@ -2,14 +2,14 @@
 use builtin;
 use str;
 
-set edit:completion:arg-completer[zoxide] = {|@words|
+set edit:completion:arg-completer[navigator] = {|@words|
     fn spaces {|n|
         builtin:repeat $n ' ' | str:join ''
     }
     fn cand {|text desc|
         edit:complex-candidate $text &display=$text' '(spaces (- 14 (wcswidth $text)))$desc
     }
-    var command = 'zoxide'
+    var command = 'navigator'
     for word $words[1..-1] {
         if (str:has-prefix $word '-') {
             break
@@ -17,7 +17,7 @@ set edit:completion:arg-completer[zoxide] = {|@words|
         set command = $command';'$word
     }
     var completions = [
-        &'zoxide'= {
+        &'navigator'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
@@ -29,7 +29,7 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand query 'Search for a directory in the database'
             cand remove 'Remove a directory from the database'
         }
-        &'zoxide;add'= {
+        &'navigator;add'= {
             cand -s 'The rank to increment the entry if it exists or initialize it with if it doesn''t'
             cand --score 'The rank to increment the entry if it exists or initialize it with if it doesn''t'
             cand -h 'Print help'
@@ -37,7 +37,7 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;edit'= {
+        &'navigator;edit'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
@@ -47,31 +47,31 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand increment 'increment'
             cand reload 'reload'
         }
-        &'zoxide;edit;decrement'= {
+        &'navigator;edit;decrement'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;edit;delete'= {
+        &'navigator;edit;delete'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;edit;increment'= {
+        &'navigator;edit;increment'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;edit;reload'= {
+        &'navigator;edit;reload'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import'= {
+        &'navigator;import'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
@@ -84,58 +84,58 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand z.lua 'Import from z.lua'
             cand zsh-z 'Import from zsh-z'
         }
-        &'zoxide;import;atuin'= {
+        &'navigator;import;atuin'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import;autojump'= {
+        &'navigator;import;autojump'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import;fasd'= {
+        &'navigator;import;fasd'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import;z'= {
+        &'navigator;import;z'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import;z.lua'= {
+        &'navigator;import;z.lua'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;import;zsh-z'= {
+        &'navigator;import;zsh-z'= {
             cand --merge 'Merge into existing database'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;init'= {
+        &'navigator;init'= {
             cand --cmd 'Changes the prefix of the `z` and `zi` commands'
-            cand --hook 'Changes how often zoxide increments a directory''s score'
-            cand --no-cmd 'Prevents zoxide from defining the `z` and `zi` commands'
+            cand --hook 'Changes how often navigator increments a directory''s score'
+            cand --no-cmd 'Prevents navigator from defining the `z` and `zi` commands'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;query'= {
+        &'navigator;query'= {
             cand --exclude 'Exclude the current directory'
             cand --base-dir 'Only search within this directory'
             cand -a 'Show unavailable directories'
@@ -151,7 +151,7 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand -V 'Print version'
             cand --version 'Print version'
         }
-        &'zoxide;remove'= {
+        &'navigator;remove'= {
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'

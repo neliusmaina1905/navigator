@@ -15,38 +15,38 @@
   <tr>
     <td align="center">
       <!-- markdownlint-disable-next-line MD013 -->
-      <a href="https://go.warp.dev/zoxide"><img alt="Sponsored by Warp" width="230" src="https://raw.githubusercontent.com/warpdotdev/brand-assets/refs/heads/main/Github/Sponsor/Warp-Github-LG-03.png" /></a>
+      <a href="https://go.warp.dev/navigator"><img alt="Sponsored by Warp" width="230" src="https://raw.githubusercontent.com/warpdotdev/brand-assets/refs/heads/main/Github/Sponsor/Warp-Github-LG-03.png" /></a>
       <div><sup><b>Warp, built for coding with multiple AI agents.</b></sup></div>
       <div><sup>Available for macOS, Linux, and Windows.</sup></div>
       <div><sup>
         Visit
-        <a href="https://go.warp.dev/zoxide"><u>warp.dev</u></a>
+        <a href="https://go.warp.dev/navigator"><u>warp.dev</u></a>
         to learn more.
       </sup></div>
     </td>
     <td align="center">
       <!-- markdownlint-disable-next-line MD013 -->
-      <a href="https://www.recall.ai/careers?ashby_jid=7b02811e-bc91-4ef2-925d-f56a5acac13b&utm_source=github&utm_medium=sponsorship&utm_campaign=zoxide"><img alt="Sponsored by Recall.ai" width="230" src="https://github.com/user-attachments/assets/0c5cb177-561c-4637-bef6-cf584939c829" /></a>
+      <a href="https://www.recall.ai/careers?ashby_jid=7b02811e-bc91-4ef2-925d-f56a5acac13b&utm_source=github&utm_medium=sponsorship&utm_campaign=navigator"><img alt="Sponsored by Recall.ai" width="230" src="https://github.com/user-attachments/assets/0c5cb177-561c-4637-bef6-cf584939c829" /></a>
       <div><sup>Processing over 3TB/s of video at peak load,</sup></div>
       <!-- markdownlint-disable-next-line MD013 -->
-      <div><sup>now <a href="https://www.recall.ai/careers?ashby_jid=7b02811e-bc91-4ef2-925d-f56a5acac13b&utm_source=github&utm_medium=sponsorship&utm_campaign=zoxide">hiring in SF.</a></sup></div>
+      <div><sup>now <a href="https://www.recall.ai/careers?ashby_jid=7b02811e-bc91-4ef2-925d-f56a5acac13b&utm_source=github&utm_medium=sponsorship&utm_campaign=navigator">hiring in SF.</a></sup></div>
     </td>
   </tr>
 </table>
 
 <hr />
 
-# zoxide
+# navigator
 
 [![crates.io][crates.io-badge]][crates.io]
 [![Downloads][downloads-badge]][releases]
 [![Built with Nix][builtwithnix-badge]][builtwithnix]
 
-zoxide is a **smarter cd command**, inspired by z and autojump.
+navigator is a **smarter cd command**, inspired by z and autojump.
 
 It remembers which directories you use most frequently, so you can "jump" to
 them in just a few keystrokes.<br />
-zoxide works on all major shells.
+navigator works on all major shells.
 
 [Getting started](#getting-started) •
 [Installation](#installation) •
@@ -78,17 +78,17 @@ Read more about the matching algorithm [here][algorithm-matching].
 
 ## Installation
 
-zoxide can be installed in 4 easy steps:
+navigator can be installed in 4 easy steps:
 
 1. **Install binary**
 
-   zoxide runs on most major platforms. If your platform isn't listed below,
+   navigator runs on most major platforms. If your platform isn't listed below,
    please [open an issue][issues].
 
    <details>
    <summary>Linux / WSL</summary>
 
-   > The recommended way to install zoxide is via the install script:
+   > The recommended way to install navigator is via the install script:
    >
    > ```sh
    > curl -sSfL https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | sh
@@ -98,44 +98,44 @@ zoxide can be installed in 4 easy steps:
    >
    > | Distribution        | Repository                  | Instructions                                                                                          |
    > | ------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------- |
-   > | **_Any_**           | **[crates.io]**             | `cargo install zoxide --locked`                                                                       |
-   > | _Any_               | [asdf]                      | `asdf plugin add zoxide https://github.com/nyrst/asdf-zoxide.git` <br /> `asdf install zoxide latest` |
-   > | _Any_               | [conda-forge]               | `conda install -c conda-forge zoxide`                                                                 |
-   > | _Any_               | [guix]                      | `guix install zoxide`                                                                                 |
-   > | _Any_               | [Linuxbrew]                 | `brew install zoxide`                                                                                 |
-   > | _Any_               | [nixpkgs]                   | `nix-env -iA nixpkgs.zoxide`                                                                          |
-   > | Alpine Linux 3.13+  | [Alpine Linux Packages]     | `apk add zoxide`                                                                                      |
-   > | Arch Linux          | [Arch Linux Extra]          | `pacman -S zoxide`                                                                                    |
-   > | ~Debian~[^1]    | ~[Debian Packages]~         | ~`apt install zoxide`~                                                                                    |
-   > | Devuan 4.0+         | [Devuan Packages]           | `apt install zoxide`                                                                                  |
-   > | Exherbo Linux       | [Exherbo packages]          | `cave resolve -x repository/rust` <br /> `cave resolve -x zoxide`                                     |
-   > | Fedora 32+          | [Fedora Packages]           | `dnf install zoxide`                                                                                  |
-   > | Gentoo              | [Gentoo Packages]           | `emerge app-shells/zoxide`                                                                            |
-   > | Manjaro             |                             | `pacman -S zoxide`                                                                                    |
-   > | openSUSE Tumbleweed | [openSUSE Factory]          | `zypper install zoxide`                                                                               |
-   > | ~Parrot OS~[^1]     |                             | ~`apt install zoxide`~                                                                                |
-   > | ~Raspbian~[^1]  | ~[Raspbian Packages]~       | ~`apt install zoxide`~                                                                                    |
-   > | Rhino Linux         | [Pacstall Packages]         | `pacstall -I zoxide-deb`                                                                              |
+   > | **_Any_**           | **[crates.io]**             | `cargo install navigator --locked`                                                                       |
+   > | _Any_               | [asdf]                      | `asdf plugin add navigator https://github.com/nyrst/asdf-navigator.git` <br /> `asdf install navigator latest` |
+   > | _Any_               | [conda-forge]               | `conda install -c conda-forge navigator`                                                                 |
+   > | _Any_               | [guix]                      | `guix install navigator`                                                                                 |
+   > | _Any_               | [Linuxbrew]                 | `brew install navigator`                                                                                 |
+   > | _Any_               | [nixpkgs]                   | `nix-env -iA nixpkgs.navigator`                                                                          |
+   > | Alpine Linux 3.13+  | [Alpine Linux Packages]     | `apk add navigator`                                                                                      |
+   > | Arch Linux          | [Arch Linux Extra]          | `pacman -S navigator`                                                                                    |
+   > | ~Debian~[^1]    | ~[Debian Packages]~         | ~`apt install navigator`~                                                                                    |
+   > | Devuan 4.0+         | [Devuan Packages]           | `apt install navigator`                                                                                  |
+   > | Exherbo Linux       | [Exherbo packages]          | `cave resolve -x repository/rust` <br /> `cave resolve -x navigator`                                     |
+   > | Fedora 32+          | [Fedora Packages]           | `dnf install navigator`                                                                                  |
+   > | Gentoo              | [Gentoo Packages]           | `emerge app-shells/navigator`                                                                            |
+   > | Manjaro             |                             | `pacman -S navigator`                                                                                    |
+   > | openSUSE Tumbleweed | [openSUSE Factory]          | `zypper install navigator`                                                                               |
+   > | ~Parrot OS~[^1]     |                             | ~`apt install navigator`~                                                                                |
+   > | ~Raspbian~[^1]  | ~[Raspbian Packages]~       | ~`apt install navigator`~                                                                                    |
+   > | Rhino Linux         | [Pacstall Packages]         | `pacstall -I navigator-deb`                                                                              |
    > | Slackware 15.0+     | [SlackBuilds]               | [Instructions][slackbuilds-howto]                                                                     |
-   > | Solus               | [Solus Packages]            | `eopkg install zoxide`                                                                                |
-   > | ~Ubuntu~[^1]        | ~[Ubuntu Packages]~         | ~`apt install zoxide`~                                                                                |
-   > | Void Linux          | [Void Linux Packages]       | `xbps-install -S zoxide`                                                                              |
+   > | Solus               | [Solus Packages]            | `eopkg install navigator`                                                                                |
+   > | ~Ubuntu~[^1]        | ~[Ubuntu Packages]~         | ~`apt install navigator`~                                                                                |
+   > | Void Linux          | [Void Linux Packages]       | `xbps-install -S navigator`                                                                              |
 
    </details>
 
    <details>
    <summary>macOS</summary>
 
-   > To install zoxide, use a package manager:
+   > To install navigator, use a package manager:
    >
    > | Repository      | Instructions                                                                                          |
    > | --------------- | ----------------------------------------------------------------------------------------------------- |
-   > | **[crates.io]** | `cargo install zoxide --locked`                                                                       |
-   > | **[Homebrew]**  | `brew install zoxide`                                                                                 |
-   > | [asdf]          | `asdf plugin add zoxide https://github.com/nyrst/asdf-zoxide.git` <br /> `asdf install zoxide latest` |
-   > | [conda-forge]   | `conda install -c conda-forge zoxide`                                                                 |
-   > | [MacPorts]      | `port install zoxide`                                                                                 |
-   > | [nixpkgs]       | `nix-env -iA nixpkgs.zoxide`                                                                          |
+   > | **[crates.io]** | `cargo install navigator --locked`                                                                       |
+   > | **[Homebrew]**  | `brew install navigator`                                                                                 |
+   > | [asdf]          | `asdf plugin add navigator https://github.com/nyrst/asdf-navigator.git` <br /> `asdf install navigator latest` |
+   > | [conda-forge]   | `conda install -c conda-forge navigator`                                                                 |
+   > | [MacPorts]      | `port install navigator`                                                                                 |
+   > | [nixpkgs]       | `nix-env -iA nixpkgs.navigator`                                                                          |
    >
    > Or, run this command in your terminal:
    >
@@ -148,23 +148,23 @@ zoxide can be installed in 4 easy steps:
    <details>
    <summary>Windows</summary>
 
-   > zoxide works with PowerShell, as well as shells running in Cygwin, Git
+   > navigator works with PowerShell, as well as shells running in Cygwin, Git
    > Bash, and MSYS2.
    >
-   > The recommended way to install zoxide is via `winget`:
+   > The recommended way to install navigator is via `winget`:
    >
    > ```sh
-   > winget install YOUR_USERNAME.zoxide
+   > winget install YOUR_USERNAME.navigator
    > ```
    >
    > Or, you can use an alternative package manager:
    >
    > | Repository      | Instructions                          |
    > | --------------- | ------------------------------------- |
-   > | **[crates.io]** | `cargo install zoxide --locked`       |
-   > | [Chocolatey]    | `choco install zoxide`                |
-   > | [conda-forge]   | `conda install -c conda-forge zoxide` |
-   > | [Scoop]         | `scoop install zoxide`                |
+   > | **[crates.io]** | `cargo install navigator --locked`       |
+   > | [Chocolatey]    | `choco install navigator`                |
+   > | [conda-forge]   | `conda install -c conda-forge navigator` |
+   > | [Scoop]         | `scoop install navigator`                |
    >
    > If you're using Cygwin, Git Bash, or MSYS2, you can also use the install script:
    >
@@ -177,14 +177,14 @@ zoxide can be installed in 4 easy steps:
    <details>
    <summary>BSD</summary>
 
-   > To install zoxide, use a package manager:
+   > To install navigator, use a package manager:
    >
    > | Distribution  | Repository      | Instructions                    |
    > | ------------- | --------------- | ------------------------------- |
-   > | **_Any_**     | **[crates.io]** | `cargo install zoxide --locked` |
-   > | DragonFly BSD | [DPorts]        | `pkg install zoxide`            |
-   > | FreeBSD       | [FreshPorts]    | `pkg install zoxide`            |
-   > | NetBSD        | [pkgsrc]        | `pkgin install zoxide`          |
+   > | **_Any_**     | **[crates.io]** | `cargo install navigator --locked` |
+   > | DragonFly BSD | [DPorts]        | `pkg install navigator`            |
+   > | FreeBSD       | [FreshPorts]    | `pkg install navigator`            |
+   > | NetBSD        | [pkgsrc]        | `pkgin install navigator`          |
    >
    > Or, run this command in your terminal:
    >
@@ -197,11 +197,11 @@ zoxide can be installed in 4 easy steps:
    <details>
    <summary>Android</summary>
 
-   > To install zoxide, use a package manager:
+   > To install navigator, use a package manager:
    >
    > | Repository | Instructions         |
    > | ---------- | -------------------- |
-   > | [Termux]   | `pkg install zoxide` |
+   > | [Termux]   | `pkg install navigator` |
    >
    > Or, run this command in your terminal:
    >
@@ -211,9 +211,9 @@ zoxide can be installed in 4 easy steps:
 
    </details>
 
-2. **Setup zoxide on your shell**
+2. **Setup navigator on your shell**
 
-   To start using zoxide, add it to your shell.
+   To start using navigator, add it to your shell.
 
    <details>
    <summary>Bash</summary>
@@ -221,7 +221,7 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file (usually `~/.bashrc`):
    >
    > ```sh
-   > eval "$(zoxide init bash)"
+   > eval "$(navigator init bash)"
    > ```
 
    </details>
@@ -232,11 +232,11 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file (usually `~/.elvish/rc.elv`):
    >
    > ```sh
-   > eval (zoxide init elvish | slurp)
+   > eval (navigator init elvish | slurp)
    > ```
    >
    > **Note:**
-   > zoxide only supports elvish v0.18.0 and above.
+   > navigator only supports elvish v0.18.0 and above.
 
    </details>
 
@@ -247,7 +247,7 @@ zoxide can be installed in 4 easy steps:
    > `~/.config/fish/config.fish`):
    >
    > ```sh
-   > zoxide init fish | source
+   > navigator init fish | source
    > ```
 
    </details>
@@ -259,18 +259,18 @@ zoxide can be installed in 4 easy steps:
    > in Nushell):
    >
    > ```sh
-   > zoxide init nushell | save -f ~/.zoxide.nu
+   > navigator init nushell | save -f ~/.navigator.nu
    > ```
    >
    > Now, add this to the <ins>**end**</ins> of your config file (find it by running
    > `$nu.config-path` in Nushell):
    >
    > ```sh
-   > source ~/.zoxide.nu
+   > source ~/.navigator.nu
    > ```
    >
    > **Note:**
-   > zoxide only supports Nushell v0.89.0+.
+   > navigator only supports Nushell v0.89.0+.
 
    </details>
 
@@ -281,7 +281,7 @@ zoxide can be installed in 4 easy steps:
    > `echo $profile` in PowerShell):
    >
    > ```powershell
-   > Invoke-Expression (& { (zoxide init powershell | Out-String) })
+   > Invoke-Expression (& { (navigator init powershell | Out-String) })
    > ```
 
    </details>
@@ -292,8 +292,8 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file (usually `~/.tcshrc`):
    >
    > ```sh
-   > zoxide init tcsh > ~/.zoxide.tcsh
-   > source ~/.zoxide.tcsh
+   > navigator init tcsh > ~/.navigator.tcsh
+   > source ~/.navigator.tcsh
    > ```
 
    </details>
@@ -304,7 +304,7 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file (usually `~/.xonshrc`):
    >
    > ```python
-   > execx($(zoxide init xonsh), 'exec', __xonsh__.ctx, filename='zoxide')
+   > execx($(navigator init xonsh), 'exec', __xonsh__.ctx, filename='navigator')
    > ```
 
    </details>
@@ -315,7 +315,7 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file (usually `~/.zshrc`):
    >
    > ```sh
-   > eval "$(zoxide init zsh)"
+   > eval "$(navigator init zsh)"
    > ```
    >
    > For completions to work, the above line must be added _after_ `compinit` is
@@ -330,7 +330,7 @@ zoxide can be installed in 4 easy steps:
    > Add this to the <ins>**end**</ins> of your config file:
    >
    > ```sh
-   > eval "$(zoxide init posix --hook prompt)"
+   > eval "$(navigator init posix --hook prompt)"
    > ```
 
    </details>
@@ -341,7 +341,7 @@ zoxide can be installed in 4 easy steps:
 
 3. **Install fzf** <sup>(optional)</sup>
 
-   [fzf] is a command-line fuzzy finder, used by zoxide for completions /
+   [fzf] is a command-line fuzzy finder, used by navigator for completions /
    interactive selection. It can be installed from [here][fzf-installation].
 
    > **Note:**
@@ -350,34 +350,34 @@ zoxide can be installed in 4 easy steps:
 4. **Import your data** <sup>(optional)</sup>
 
    If you currently use any of these plugins, you may want to import your data
-   into zoxide. The data file is auto-detected using each plugin's standard
+   into navigator. The data file is auto-detected using each plugin's standard
    conventions.
 
    ```sh
-   zoxide import <plugin>
+   navigator import <plugin>
    ```
 
    | Plugin     | Command                   |
    | ---------- | ------------------------- |
-   | atuin      | `zoxide import atuin`     |
-   | autojump   | `zoxide import autojump`  |
-   | fasd       | `zoxide import fasd`      |
-   | z          | `zoxide import z`         |
-   | z.lua      | `zoxide import z.lua`     |
-   | zsh-z      | `zoxide import zsh-z`     |
+   | atuin      | `navigator import atuin`     |
+   | autojump   | `navigator import autojump`  |
+   | fasd       | `navigator import fasd`      |
+   | z          | `navigator import z`         |
+   | z.lua      | `navigator import z.lua`     |
+   | zsh-z      | `navigator import zsh-z`     |
 
 ## Configuration
 
 ### Flags
 
-When calling `zoxide init`, the following flags are available:
+When calling `navigator init`, the following flags are available:
 
 - `--cmd`
   - Changes the prefix of the `z` and `zi` commands.
   - `--cmd j` would change the commands to (`j`, `ji`).
   - `--cmd cd` would replace the `cd` command.
 - `--hook <HOOK>`
-  - Changes how often zoxide increments a directory's score:
+  - Changes how often navigator increments a directory's score:
 
     | Hook            | Description                       |
     | --------------- | --------------------------------- |
@@ -386,14 +386,14 @@ When calling `zoxide init`, the following flags are available:
     | `pwd` (default) | Whenever the directory is changed |
 
 - `--no-cmd`
-  - Prevents zoxide from defining the `z` and `zi` commands.
-  - These functions will still be available in your shell as `__zoxide_z` and
-    `__zoxide_zi`, should you choose to redefine them.
+  - Prevents navigator from defining the `z` and `zi` commands.
+  - These functions will still be available in your shell as `__navigator_z` and
+    `__navigator_zi`, should you choose to redefine them.
 
 ### Environment variables
 
 Environment variables[^2] can be used for configuration. They must be set before
-`zoxide init` is called.
+`navigator init` is called.
 
 - `_ZO_DATA_DIR`
   - Specifies the directory in which the database is stored.
@@ -435,23 +435,23 @@ Environment variables[^2] can be used for configuration. They must be set before
 | Application           | Description                                  | Plugin                     |
 | --------------------- | -------------------------------------------- | -------------------------- |
 | [aerc]                | Email client                                 | Natively supported         |
-| [alfred]              | macOS launcher                               | [alfred-zoxide]            |
-| [clink]               | Improved cmd.exe for Windows                 | [clink-zoxide]             |
-| [emacs]               | Text editor                                  | [zoxide.el]                |
+| [alfred]              | macOS launcher                               | [alfred-navigator]            |
+| [clink]               | Improved cmd.exe for Windows                 | [clink-navigator]             |
+| [emacs]               | Text editor                                  | [navigator.el]                |
 | [felix]               | File manager                                 | Natively supported         |
 | [joshuto]             | File manager                                 | Natively supported         |
 | [lf]                  | File manager                                 | See the [wiki][lf-wiki]    |
 | [nnn]                 | File manager                                 | [nnn-autojump]             |
-| [ranger]              | File manager                                 | [ranger-zoxide]            |
-| [raycast]             | macOS launcher                               | [raycast-zoxide]           |
+| [ranger]              | File manager                                 | [ranger-navigator]            |
+| [raycast]             | macOS launcher                               | [raycast-navigator]           |
 | [rfm]                 | File manager                                 | Natively supported         |
 | [sesh]                | `tmux` session manager                       | Natively supported         |
-| [telescope.nvim]      | Fuzzy finder for Neovim                      | [telescope-zoxide]         |
+| [telescope.nvim]      | Fuzzy finder for Neovim                      | [telescope-navigator]         |
 | [tmux-session-wizard] | `tmux` session manager                       | Natively supported         |
 | [tmux-sessionx]       | `tmux` session manager                       | Natively supported         |
-| [vim] / [neovim]      | Text editor                                  | [zoxide.vim]               |
-| [xplr]                | File manager                                 | [zoxide.xplr]              |
-| [xxh]                 | Transports shell configuration over SSH      | [xxh-plugin-prerun-zoxide] |
+| [vim] / [neovim]      | Text editor                                  | [navigator.vim]               |
+| [xplr]                | File manager                                 | [navigator.xplr]              |
+| [xxh]                 | Transports shell configuration over SSH      | [xxh-plugin-prerun-navigator] |
 | [yazi]                | File manager                                 | Natively supported         |
 | [zabb]                | Finds the shortest possible query for a path | Natively supported         |
 | [zesh]                | `zellij` session manager                     | Natively supported         |
@@ -467,79 +467,79 @@ Environment variables[^2] can be used for configuration. They must be set before
 
 [aerc]: https://github.com/rjarry/aerc
 [alfred]: https://www.alfredapp.com/
-[alfred-zoxide]: https://github.com/yihou/alfred-zoxide
+[alfred-navigator]: https://github.com/yihou/alfred-navigator
 [algorithm-aging]: https://github.com/kchepsoo/navigator/wiki/Algorithm#aging
 [algorithm-matching]: https://github.com/kchepsoo/navigator/wiki/Algorithm#matching
-[alpine linux packages]: https://pkgs.alpinelinux.org/packages?name=zoxide
-[arch linux extra]: https://archlinux.org/packages/extra/x86_64/zoxide/
+[alpine linux packages]: https://pkgs.alpinelinux.org/packages?name=navigator
+[arch linux extra]: https://archlinux.org/packages/extra/x86_64/navigator/
 [asdf]: https://github.com/asdf-vm/asdf
 [builtwithnix-badge]: https://img.shields.io/badge/builtwith-nix-7d81f7?logo=nixos&logoColor=white&style=flat-square
 [builtwithnix]: https://builtwithnix.org/
-[chocolatey]: https://community.chocolatey.org/packages/zoxide
-[clink-zoxide]: https://github.com/shunsambongi/clink-zoxide
+[chocolatey]: https://community.chocolatey.org/packages/navigator
+[clink-navigator]: https://github.com/shunsambongi/clink-navigator
 [clink]: https://github.com/mridgers/clink
-[conda-forge]: https://anaconda.org/conda-forge/zoxide
-[crates.io-badge]: https://img.shields.io/crates/v/zoxide?logo=rust&logoColor=white&style=flat-square
-[crates.io]: https://crates.io/crates/zoxide
-[debian packages]: https://packages.debian.org/stable/admin/zoxide
-[exherbo packages]: https://gitlab.exherbo.org/exherbo/rust/-/tree/master/packages/sys-apps/zoxide
-[devuan packages]: https://pkginfo.devuan.org/cgi-bin/package-query.html?c=package&q=zoxide
+[conda-forge]: https://anaconda.org/conda-forge/navigator
+[crates.io-badge]: https://img.shields.io/crates/v/navigator?logo=rust&logoColor=white&style=flat-square
+[crates.io]: https://crates.io/crates/navigator
+[debian packages]: https://packages.debian.org/stable/admin/navigator
+[exherbo packages]: https://gitlab.exherbo.org/exherbo/rust/-/tree/master/packages/sys-apps/navigator
+[devuan packages]: https://pkginfo.devuan.org/cgi-bin/package-query.html?c=package&q=navigator
 [downloads-badge]: https://img.shields.io/github/downloads/kchepsoo/navigator/total?logo=github&logoColor=white&style=flat-square
-[dports]: https://github.com/DragonFlyBSD/DPorts/tree/master/sysutils/zoxide
+[dports]: https://github.com/DragonFlyBSD/DPorts/tree/master/sysutils/navigator
 [emacs]: https://www.gnu.org/software/emacs/
-[fedora packages]: https://src.fedoraproject.org/rpms/rust-zoxide
+[fedora packages]: https://src.fedoraproject.org/rpms/rust-navigator
 [felix]: https://github.com/kyoheiu/felix
-[freshports]: https://www.freshports.org/sysutils/zoxide/
+[freshports]: https://www.freshports.org/sysutils/navigator/
 [fzf-installation]: https://github.com/junegunn/fzf#installation
 [fzf-man]: https://manpages.ubuntu.com/manpages/en/man1/fzf.1.html
 [fzf]: https://github.com/junegunn/fzf
-[gentoo packages]: https://packages.gentoo.org/packages/app-shells/zoxide
+[gentoo packages]: https://packages.gentoo.org/packages/app-shells/navigator
 [glob]: https://man7.org/linux/man-pages/man7/glob.7.html
-[guix]: https://packages.guix.gnu.org/packages/zoxide/
-[homebrew]: https://formulae.brew.sh/formula/zoxide
+[guix]: https://packages.guix.gnu.org/packages/navigator/
+[homebrew]: https://formulae.brew.sh/formula/navigator
 [issues]: https://github.com/kchepsoo/navigator/issues/new
 [joshuto]: https://github.com/kamiyaa/joshuto
 [lf]: https://github.com/gokcehan/lf
-[lf-wiki]: https://github.com/gokcehan/lf/wiki/Integrations#zoxide
-[linuxbrew]: https://formulae.brew.sh/formula-linux/zoxide
-[macports]: https://ports.macports.org/port/zoxide/summary
+[lf-wiki]: https://github.com/gokcehan/lf/wiki/Integrations#navigator
+[linuxbrew]: https://formulae.brew.sh/formula-linux/navigator
+[macports]: https://ports.macports.org/port/navigator/summary
 [neovim]: https://github.com/neovim/neovim
-[nixpkgs]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/zo/zoxide/package.nix
+[nixpkgs]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/zo/navigator/package.nix
 [nnn-autojump]: https://github.com/jarun/nnn/blob/master/plugins/autojump
 [nnn]: https://github.com/jarun/nnn
-[opensuse factory]: https://build.opensuse.org/package/show/openSUSE:Factory/zoxide
-[pacstall packages]: https://pacstall.dev/packages/zoxide-deb
-[pkgsrc]: https://pkgsrc.se/sysutils/zoxide
-[ranger-zoxide]: https://github.com/jchook/ranger-zoxide
+[opensuse factory]: https://build.opensuse.org/package/show/openSUSE:Factory/navigator
+[pacstall packages]: https://pacstall.dev/packages/navigator-deb
+[pkgsrc]: https://pkgsrc.se/sysutils/navigator
+[ranger-navigator]: https://github.com/jchook/ranger-navigator
 [ranger]: https://github.com/ranger/ranger
-[raspbian packages]: https://archive.raspbian.org/raspbian/pool/main/r/rust-zoxide/
+[raspbian packages]: https://archive.raspbian.org/raspbian/pool/main/r/rust-navigator/
 [raycast]: https://www.raycast.com/
-[raycast-zoxide]: https://www.raycast.com/mrpunkin/raycast-zoxide
+[raycast-navigator]: https://www.raycast.com/mrpunkin/raycast-navigator
 [releases]: https://github.com/kchepsoo/navigator/releases
 [rfm]: https://github.com/dsxmachina/rfm
-[scoop]: https://github.com/ScoopInstaller/Main/tree/master/bucket/zoxide.json
+[scoop]: https://github.com/ScoopInstaller/Main/tree/master/bucket/navigator.json
 [sesh]: https://github.com/joshmedeski/sesh
-[slackbuilds]: https://slackbuilds.org/repository/15.0/system/zoxide/
+[slackbuilds]: https://slackbuilds.org/repository/15.0/system/navigator/
 [slackbuilds-howto]: https://slackbuilds.org/howto/
-[solus packages]: https://github.com/getsolus/packages/tree/main/packages/z/zoxide/
-[telescope-zoxide]: https://github.com/jvgrootveld/telescope-zoxide
+[solus packages]: https://github.com/getsolus/packages/tree/main/packages/z/navigator/
+[telescope-navigator]: https://github.com/jvgrootveld/telescope-navigator
 [telescope.nvim]: https://github.com/nvim-telescope/telescope.nvim
-[termux]: https://github.com/termux/termux-packages/tree/master/packages/zoxide
+[termux]: https://github.com/termux/termux-packages/tree/master/packages/navigator
 [tmux-session-wizard]: https://github.com/27medkamal/tmux-session-wizard
 [tmux-sessionx]: https://github.com/omerxx/tmux-sessionx
 [tutorial]: contrib/tutorial.webp
-[ubuntu packages]: https://packages.ubuntu.com/jammy/zoxide
+[ubuntu packages]: https://packages.ubuntu.com/jammy/navigator
 [vim]: https://github.com/vim/vim
-[void linux packages]: https://github.com/void-linux/void-packages/tree/master/srcpkgs/zoxide
+[void linux packages]: https://github.com/void-linux/void-packages/tree/master/srcpkgs/navigator
 [warp]: https://www.warp.dev
 [wiki-env]: https://github.com/kchepsoo/navigator/wiki/HOWTO:-set-environment-variables "HOWTO: set environment variables"
 [xplr]: https://github.com/sayanarijit/xplr
-[xxh-plugin-prerun-zoxide]: https://github.com/xxh/xxh-plugin-prerun-zoxide
+[xxh-plugin-prerun-navigator]: https://github.com/xxh/xxh-plugin-prerun-navigator
 [xxh]: https://github.com/xxh/xxh
 [yazi]: https://github.com/sxyazi/yazi
 [zabb]: https://github.com/Mellbourn/zabb
 [zesh]: https://github.com/roberte777/zesh
-[zoxide.el]: https://gitlab.com/Vonfry/zoxide.el
-[zoxide.vim]: https://github.com/nanotee/zoxide.vim
-[zoxide.xplr]: https://github.com/sayanarijit/zoxide.xplr
+[navigator.el]: https://gitlab.com/Vonfry/navigator.el
+[navigator.vim]: https://github.com/nanotee/navigator.vim
+[navigator.xplr]: https://github.com/sayanarijit/navigator.xplr
 [zsh-autocomplete]: https://github.com/marlonrichert/zsh-autocomplete
