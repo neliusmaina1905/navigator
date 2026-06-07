@@ -380,6 +380,10 @@ const completion: Fig.Spec = {
   ],
   options: [
     {
+      name: "--welcome",
+      description: "Print a friendly welcome greeting",
+    },
+    {
       name: ["-h", "--help"],
       description: "Print help",
     },

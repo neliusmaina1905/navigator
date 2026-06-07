@@ -15,6 +15,7 @@ _zoxide() {
 
     local context curcontext="$curcontext" state line
     _arguments "${_arguments_options[@]}" : \
+'--welcome[Print a friendly welcome greeting]' \
 '-h[Print help]' \
 '--help[Print help]' \
 '-V[Print version]' \

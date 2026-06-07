@@ -2,6 +2,7 @@ module completions {
 
   # A smarter cd command for your terminal
   export extern zoxide [
+    --welcome                 # Print a friendly welcome greeting
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]

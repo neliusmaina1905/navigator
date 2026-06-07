@@ -1,6 +1,6 @@
 # Print an optspec for argparse to handle cmd's options that are independent of any subcommand.
 function __fish_zoxide_global_optspecs
-	string join \n h/help V/version
+	string join \n welcome h/help V/version
 end
 
 function __fish_zoxide_needs_command
@@ -24,6 +24,7 @@ function __fish_zoxide_using_subcommand
 	contains -- $cmd[1] $argv
 end
 
+complete -c zoxide -n "__fish_zoxide_needs_command" -l welcome -d 'Print a friendly welcome greeting'
 complete -c zoxide -n "__fish_zoxide_needs_command" -s h -l help -d 'Print help'
 complete -c zoxide -n "__fish_zoxide_needs_command" -s V -l version -d 'Print version'
 complete -c zoxide -n "__fish_zoxide_needs_command" -f -a "add" -d 'Add a new directory or increment its rank'

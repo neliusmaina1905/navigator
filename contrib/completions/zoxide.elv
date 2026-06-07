@@ -18,6 +18,7 @@ set edit:completion:arg-completer[zoxide] = {|@words|
     }
     var completions = [
         &'zoxide'= {
+            cand --welcome 'Print a friendly welcome greeting'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'
