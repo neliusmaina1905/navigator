@@ -91,7 +91,7 @@ zoxide can be installed in 4 easy steps:
    > The recommended way to install zoxide is via the install script:
    >
    > ```sh
-   > curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
+   > curl -sSfL https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | sh
    > ```
    >
    > Or, you can use a package manager:
@@ -140,7 +140,7 @@ zoxide can be installed in 4 easy steps:
    > Or, run this command in your terminal:
    >
    > ```sh
-   > curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
+   > curl -sSfL https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | sh
    > ```
 
    </details>
@@ -154,7 +154,7 @@ zoxide can be installed in 4 easy steps:
    > The recommended way to install zoxide is via `winget`:
    >
    > ```sh
-   > winget install ajeetdsouza.zoxide
+   > winget install YOUR_USERNAME.zoxide
    > ```
    >
    > Or, you can use an alternative package manager:
@@ -169,7 +169,7 @@ zoxide can be installed in 4 easy steps:
    > If you're using Cygwin, Git Bash, or MSYS2, you can also use the install script:
    >
    > ```sh
-   > curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
+   > curl -sSfL https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | sh
    > ```
 
    </details>
@@ -189,7 +189,7 @@ zoxide can be installed in 4 easy steps:
    > Or, run this command in your terminal:
    >
    > ```sh
-   > curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash
+   > curl -sS https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | bash
    > ```
 
    </details>
@@ -206,7 +206,7 @@ zoxide can be installed in 4 easy steps:
    > Or, run this command in your terminal:
    >
    > ```sh
-   > curl -sS https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | bash
+   > curl -sS https://raw.githubusercontent.com/kchepsoo/navigator/main/install.sh | bash
    > ```
 
    </details>
@@ -468,8 +468,8 @@ Environment variables[^2] can be used for configuration. They must be set before
 [aerc]: https://github.com/rjarry/aerc
 [alfred]: https://www.alfredapp.com/
 [alfred-zoxide]: https://github.com/yihou/alfred-zoxide
-[algorithm-aging]: https://github.com/ajeetdsouza/zoxide/wiki/Algorithm#aging
-[algorithm-matching]: https://github.com/ajeetdsouza/zoxide/wiki/Algorithm#matching
+[algorithm-aging]: https://github.com/kchepsoo/navigator/wiki/Algorithm#aging
+[algorithm-matching]: https://github.com/kchepsoo/navigator/wiki/Algorithm#matching
 [alpine linux packages]: https://pkgs.alpinelinux.org/packages?name=zoxide
 [arch linux extra]: https://archlinux.org/packages/extra/x86_64/zoxide/
 [asdf]: https://github.com/asdf-vm/asdf
@@ -484,7 +484,7 @@ Environment variables[^2] can be used for configuration. They must be set before
 [debian packages]: https://packages.debian.org/stable/admin/zoxide
 [exherbo packages]: https://gitlab.exherbo.org/exherbo/rust/-/tree/master/packages/sys-apps/zoxide
 [devuan packages]: https://pkginfo.devuan.org/cgi-bin/package-query.html?c=package&q=zoxide
-[downloads-badge]: https://img.shields.io/github/downloads/ajeetdsouza/zoxide/total?logo=github&logoColor=white&style=flat-square
+[downloads-badge]: https://img.shields.io/github/downloads/kchepsoo/navigator/total?logo=github&logoColor=white&style=flat-square
 [dports]: https://github.com/DragonFlyBSD/DPorts/tree/master/sysutils/zoxide
 [emacs]: https://www.gnu.org/software/emacs/
 [fedora packages]: https://src.fedoraproject.org/rpms/rust-zoxide
@@ -497,7 +497,7 @@ Environment variables[^2] can be used for configuration. They must be set before
 [glob]: https://man7.org/linux/man-pages/man7/glob.7.html
 [guix]: https://packages.guix.gnu.org/packages/zoxide/
 [homebrew]: https://formulae.brew.sh/formula/zoxide
-[issues]: https://github.com/ajeetdsouza/zoxide/issues/new
+[issues]: https://github.com/kchepsoo/navigator/issues/new
 [joshuto]: https://github.com/kamiyaa/joshuto
 [lf]: https://github.com/gokcehan/lf
 [lf-wiki]: https://github.com/gokcehan/lf/wiki/Integrations#zoxide
@@ -515,7 +515,7 @@ Environment variables[^2] can be used for configuration. They must be set before
 [raspbian packages]: https://archive.raspbian.org/raspbian/pool/main/r/rust-zoxide/
 [raycast]: https://www.raycast.com/
 [raycast-zoxide]: https://www.raycast.com/mrpunkin/raycast-zoxide
-[releases]: https://github.com/ajeetdsouza/zoxide/releases
+[releases]: https://github.com/kchepsoo/navigator/releases
 [rfm]: https://github.com/dsxmachina/rfm
 [scoop]: https://github.com/ScoopInstaller/Main/tree/master/bucket/zoxide.json
 [sesh]: https://github.com/joshmedeski/sesh
@@ -532,7 +532,7 @@ Environment variables[^2] can be used for configuration. They must be set before
 [vim]: https://github.com/vim/vim
 [void linux packages]: https://github.com/void-linux/void-packages/tree/master/srcpkgs/zoxide
 [warp]: https://www.warp.dev
-[wiki-env]: https://github.com/ajeetdsouza/zoxide/wiki/HOWTO:-set-environment-variables "HOWTO: set environment variables"
+[wiki-env]: https://github.com/kchepsoo/navigator/wiki/HOWTO:-set-environment-variables "HOWTO: set environment variables"
 [xplr]: https://github.com/sayanarijit/xplr
 [xxh-plugin-prerun-zoxide]: https://github.com/xxh/xxh-plugin-prerun-zoxide
 [xxh]: https://github.com/xxh/xxh
