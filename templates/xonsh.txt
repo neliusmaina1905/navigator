@@ -14,36 +14,36 @@ import xonsh.dirstack  # type: ignore # pylint: disable=import-error
 import xonsh.environ  # type: ignore # pylint: disable=import-error
 
 {{ section }}
-# Utility functions for zoxide.
+# Utility functions for navigator.
 #
 
 
-def __zoxide_bin() -> str:
-    """Finds and returns the location of the zoxide binary."""
-    zoxide = typing.cast(str, xonsh.environ.locate_binary("zoxide"))
-    if zoxide is None:
-        zoxide = "zoxide"
-    return zoxide
+def __navigator_bin() -> str:
+    """Finds and returns the location of the navigator binary."""
+    navigator = typing.cast(str, xonsh.environ.locate_binary("navigator"))
+    if navigator is None:
+        navigator = "navigator"
+    return navigator
 
 
-def __zoxide_env() -> dict[str, str]:
+def __navigator_env() -> dict[str, str]:
     """Returns the current environment."""
     return builtins.__xonsh__.env.detype()  # type: ignore  # pylint:disable=no-member
 
 
-def __zoxide_pwd() -> str:
+def __navigator_pwd() -> str:
     """pwd based on the value of _ZO_RESOLVE_SYMLINKS."""
 {%- if resolve_symlinks %}
     pwd = os.getcwd()
 {%- else %}
-    pwd = __zoxide_env().get("PWD")
+    pwd = __navigator_env().get("PWD")
     if pwd is None:
         raise RuntimeError("$PWD not found")
 {%- endif %}
     return pwd
 
 
-def __zoxide_cd(path: str | bytes | None = None) -> None:
+def __navigator_cd(path: str | bytes | None = None) -> None:
     """cd + custom logic based on the value of _ZO_ECHO."""
     if path is None:
         args = []
@@ -55,7 +55,7 @@ def __zoxide_cd(path: str | bytes | None = None) -> None:
     if exc is not None:
         raise RuntimeError(exc)
 {%- if echo %}
-    print(__zoxide_pwd())
+    print(__navigator_pwd())
 {%- endif %}
 
 
@@ -63,7 +63,7 @@ class ZoxideSilentException(Exception):
     """Exit without complaining."""
 
 
-def __zoxide_errhandler(
+def __navigator_errhandler(
     func: typing.Callable[[list[str]], None],
 ) -> typing.Callable[[list[str]], int]:
     """Print exception and exit with error code 1."""
@@ -75,14 +75,14 @@ def __zoxide_errhandler(
         except ZoxideSilentException:
             return 1
         except Exception as exc:  # pylint: disable=broad-except
-            print(f"zoxide: {exc}", file=sys.stderr)
+            print(f"navigator: {exc}", file=sys.stderr)
             return 1
 
     return wrapper
 
 
 {{ section }}
-# Hook configuration for zoxide.
+# Hook configuration for navigator.
 #
 
 {% if hook == InitHook::None -%}
@@ -90,80 +90,80 @@ def __zoxide_errhandler(
 
 {%- else -%}
 # Initialize hook to add new entries to the database.
-if "__zoxide_hook" not in globals():
+if "__navigator_hook" not in globals():
 {% if hook == InitHook::Prompt %}
     @builtins.events.on_post_prompt  # type: ignore  # pylint:disable=no-member
 {%- else if hook == InitHook::Pwd %}
     @builtins.events.on_chdir  # type: ignore  # pylint:disable=no-member
 {%- endif %}
-    def __zoxide_hook(**_kwargs: typing.Any) -> None:
+    def __navigator_hook(**_kwargs: typing.Any) -> None:
         """Hook to add new entries to the database."""
-        pwd = __zoxide_pwd()
-        zoxide = __zoxide_bin()
+        pwd = __navigator_pwd()
+        navigator = __navigator_bin()
         subprocess.run(
-            [zoxide, "add", "--", pwd],
+            [navigator, "add", "--", pwd],
             check=False,
-            env=__zoxide_env(),
+            env=__navigator_env(),
         )
 {% endif %}
 
 {{ section }}
-# When using zoxide with --no-cmd, alias these internal functions as desired.
+# When using navigator with --no-cmd, alias these internal functions as desired.
 #
 
 
-@__zoxide_errhandler
-def __zoxide_z(args: list[str]) -> None:
+@__navigator_errhandler
+def __navigator_z(args: list[str]) -> None:
     """Jump to a directory using only keywords."""
     if args == []:
-        __zoxide_cd()
+        __navigator_cd()
     elif args == ["-"]:
-        __zoxide_cd("-")
+        __navigator_cd("-")
     elif len(args) == 1 and os.path.isdir(args[0]):
-        __zoxide_cd(args[0])
+        __navigator_cd(args[0])
     else:
         try:
-            zoxide = __zoxide_bin()
+            navigator = __navigator_bin()
             cmd = subprocess.run(
-                [zoxide, "query", "--exclude", __zoxide_pwd(), "--"] + args,
+                [navigator, "query", "--exclude", __navigator_pwd(), "--"] + args,
                 check=True,
-                env=__zoxide_env(),
+                env=__navigator_env(),
                 stdout=subprocess.PIPE,
             )
         except subprocess.CalledProcessError as exc:
             raise ZoxideSilentException() from exc
 
         result = cmd.stdout[:-1]
-        __zoxide_cd(result)
+        __navigator_cd(result)
 
 
-@__zoxide_errhandler
-def __zoxide_zi(args: list[str]) -> None:
+@__navigator_errhandler
+def __navigator_zi(args: list[str]) -> None:
     """Jump to a directory using interactive search."""
     try:
-        zoxide = __zoxide_bin()
+        navigator = __navigator_bin()
         cmd = subprocess.run(
-            [zoxide, "query", "-i", "--"] + args,
+            [navigator, "query", "-i", "--"] + args,
             check=True,
-            env=__zoxide_env(),
+            env=__navigator_env(),
             stdout=subprocess.PIPE,
         )
     except subprocess.CalledProcessError as exc:
         raise ZoxideSilentException() from exc
 
     result = cmd.stdout[:-1]
-    __zoxide_cd(result)
+    __navigator_cd(result)
 
 
 {{ section }}
-# Commands for zoxide. Disable these using --no-cmd.
+# Commands for navigator. Disable these using --no-cmd.
 #
 
 {%- match cmd %}
 {%- when Some with (cmd) %}
 
-builtins.aliases["{{cmd}}"] = __zoxide_z  # type: ignore  # pylint:disable=no-member
-builtins.aliases["{{cmd}}i"] = __zoxide_zi  # type: ignore  # pylint:disable=no-member
+builtins.aliases["{{cmd}}"] = __navigator_z  # type: ignore  # pylint:disable=no-member
+builtins.aliases["{{cmd}}i"] = __navigator_zi  # type: ignore  # pylint:disable=no-member
 
 {%- when None %}
 
@@ -172,6 +172,6 @@ builtins.aliases["{{cmd}}i"] = __zoxide_zi  # type: ignore  # pylint:disable=no-
 {%- endmatch %}
 
 {{ section }}
-# To initialize zoxide, add this to your configuration (usually ~/.xonshrc):
+# To initialize navigator, add this to your configuration (usually ~/.xonshrc):
 #
-# execx($(zoxide init xonsh), 'exec', __xonsh__.ctx, filename='zoxide')
+# execx($(navigator init xonsh), 'exec', __xonsh__.ctx, filename='navigator')
