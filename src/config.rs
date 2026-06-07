@@ -60,3 +60,7 @@ pub fn maxage() -> Result<Rank> {
 pub fn resolve_symlinks() -> bool {
     env::var_os("_ZO_RESOLVE_SYMLINKS").is_some_and(|var| var == "1")
 }
+
+pub fn welcome() -> Option<String> {
+    env::var("_ZO_WELCOME").ok().filter(|msg| !msg.is_empty())
+}
