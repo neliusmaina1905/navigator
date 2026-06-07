@@ -5,13 +5,22 @@ use std::path::PathBuf;
 use clap::builder::{IntoResettable, Resettable, StyledStr};
 use clap::{Parser, Subcommand, ValueEnum, ValueHint};
 
+/// User-facing branding for the application.
+#[allow(dead_code)] // Used by the main crate, but not the build script.
+pub const BRANDING: &str = "Navigator - Built by Benjamin Korir";
+
+/// Long version string shown by `--version`, combining the crate version with
+/// the Navigator branding.
+pub const LONG_VERSION: &str =
+    concat!(env!("CARGO_PKG_VERSION"), "\nNavigator - Built by Benjamin Korir");
+
 struct HelpTemplate;
 
 impl IntoResettable<StyledStr> for HelpTemplate {
     fn into_resettable(self) -> Resettable<StyledStr> {
         color_print::cstr!("\
 {before-help}<bold><underline>{name} {version}</underline></bold>
-{author}
+<bold>Navigator - Built by Benjamin Korir</bold>
 https://github.com/ajeetdsouza/zoxide
 
 {about}
@@ -34,13 +43,23 @@ https://github.com/ajeetdsouza/zoxide
 #[derive(Debug, Parser)]
 #[clap(
     about,
-    author,
     help_template = HelpTemplate,
     disable_help_subcommand = true,
     propagate_version = true,
     version,
+    long_version = LONG_VERSION,
 )]
-pub enum Cmd {
+pub struct Cmd {
+    #[clap(subcommand)]
+    pub command: Option<Command>,
+
+    /// Print a friendly welcome greeting
+    #[clap(long, exclusive = true)]
+    pub welcome: bool,
+}
+
+#[derive(Debug, Subcommand)]
+pub enum Command {
     Add(Add),
     Edit(Edit),
     Import(Import),
