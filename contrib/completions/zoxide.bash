@@ -1,4 +1,4 @@
-_zoxide() {
+_navigator() {
     local i cur prev opts cmd
     COMPREPLY=()
     if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
@@ -14,55 +14,55 @@ _zoxide() {
     do
         case "${cmd},${i}" in
             ",$1")
-                cmd="zoxide"
+                cmd="navigator"
                 ;;
-            zoxide,add)
-                cmd="zoxide__subcmd__add"
+            navigator,add)
+                cmd="navigator__subcmd__add"
                 ;;
-            zoxide,edit)
-                cmd="zoxide__subcmd__edit"
+            navigator,edit)
+                cmd="navigator__subcmd__edit"
                 ;;
-            zoxide,import)
-                cmd="zoxide__subcmd__import"
+            navigator,import)
+                cmd="navigator__subcmd__import"
                 ;;
-            zoxide,init)
-                cmd="zoxide__subcmd__init"
+            navigator,init)
+                cmd="navigator__subcmd__init"
                 ;;
-            zoxide,query)
-                cmd="zoxide__subcmd__query"
+            navigator,query)
+                cmd="navigator__subcmd__query"
                 ;;
-            zoxide,remove)
-                cmd="zoxide__subcmd__remove"
+            navigator,remove)
+                cmd="navigator__subcmd__remove"
                 ;;
-            zoxide__subcmd__edit,decrement)
-                cmd="zoxide__subcmd__edit__subcmd__decrement"
+            navigator__subcmd__edit,decrement)
+                cmd="navigator__subcmd__edit__subcmd__decrement"
                 ;;
-            zoxide__subcmd__edit,delete)
-                cmd="zoxide__subcmd__edit__subcmd__delete"
+            navigator__subcmd__edit,delete)
+                cmd="navigator__subcmd__edit__subcmd__delete"
                 ;;
-            zoxide__subcmd__edit,increment)
-                cmd="zoxide__subcmd__edit__subcmd__increment"
+            navigator__subcmd__edit,increment)
+                cmd="navigator__subcmd__edit__subcmd__increment"
                 ;;
-            zoxide__subcmd__edit,reload)
-                cmd="zoxide__subcmd__edit__subcmd__reload"
+            navigator__subcmd__edit,reload)
+                cmd="navigator__subcmd__edit__subcmd__reload"
                 ;;
-            zoxide__subcmd__import,atuin)
-                cmd="zoxide__subcmd__import__subcmd__atuin"
+            navigator__subcmd__import,atuin)
+                cmd="navigator__subcmd__import__subcmd__atuin"
                 ;;
-            zoxide__subcmd__import,autojump)
-                cmd="zoxide__subcmd__import__subcmd__autojump"
+            navigator__subcmd__import,autojump)
+                cmd="navigator__subcmd__import__subcmd__autojump"
                 ;;
-            zoxide__subcmd__import,fasd)
-                cmd="zoxide__subcmd__import__subcmd__fasd"
+            navigator__subcmd__import,fasd)
+                cmd="navigator__subcmd__import__subcmd__fasd"
                 ;;
-            zoxide__subcmd__import,z)
-                cmd="zoxide__subcmd__import__subcmd__z"
+            navigator__subcmd__import,z)
+                cmd="navigator__subcmd__import__subcmd__z"
                 ;;
-            zoxide__subcmd__import,z.lua)
-                cmd="zoxide__subcmd__import__subcmd__z.lua"
+            navigator__subcmd__import,z.lua)
+                cmd="navigator__subcmd__import__subcmd__z.lua"
                 ;;
-            zoxide__subcmd__import,zsh-z)
-                cmd="zoxide__subcmd__import__subcmd__zsh__subcmd__z"
+            navigator__subcmd__import,zsh-z)
+                cmd="navigator__subcmd__import__subcmd__zsh__subcmd__z"
                 ;;
             *)
                 ;;
@@ -70,7 +70,7 @@ _zoxide() {
     done
 
     case "${cmd}" in
-        zoxide)
+        navigator)
             opts="-h -V --help --version add edit import init query remove"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -84,7 +84,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__add)
+        navigator__subcmd__add)
             opts="-s -h -V --score --help --version <PATHS>..."
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -106,7 +106,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__edit)
+        navigator__subcmd__edit)
             opts="-h -V --help --version decrement delete increment reload"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -120,7 +120,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__edit__subcmd__decrement)
+        navigator__subcmd__edit__subcmd__decrement)
             opts="-h -V --help --version <PATH>"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -134,7 +134,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__edit__subcmd__delete)
+        navigator__subcmd__edit__subcmd__delete)
             opts="-h -V --help --version <PATH>"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -148,7 +148,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__edit__subcmd__increment)
+        navigator__subcmd__edit__subcmd__increment)
             opts="-h -V --help --version <PATH>"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -162,7 +162,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__edit__subcmd__reload)
+        navigator__subcmd__edit__subcmd__reload)
             opts="-h -V --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -176,7 +176,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import)
+        navigator__subcmd__import)
             opts="-h -V --merge --help --version atuin autojump fasd z z.lua zsh-z"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -190,7 +190,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__atuin)
+        navigator__subcmd__import__subcmd__atuin)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -204,7 +204,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__autojump)
+        navigator__subcmd__import__subcmd__autojump)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -218,7 +218,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__fasd)
+        navigator__subcmd__import__subcmd__fasd)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -232,7 +232,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__z)
+        navigator__subcmd__import__subcmd__z)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -246,7 +246,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__z.lua)
+        navigator__subcmd__import__subcmd__z.lua)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -260,7 +260,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__import__subcmd__zsh__subcmd__z)
+        navigator__subcmd__import__subcmd__zsh__subcmd__z)
             opts="-h -V --merge --help --version"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -274,7 +274,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__init)
+        navigator__subcmd__init)
             opts="-h -V --no-cmd --cmd --hook --help --version bash elvish fish nushell posix powershell tcsh xonsh zsh"
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -296,7 +296,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__query)
+        navigator__subcmd__query)
             opts="-a -i -l -s -h -V --all --interactive --list --score --exclude --base-dir --help --version [KEYWORDS]..."
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -324,7 +324,7 @@ _zoxide() {
             COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
             return 0
             ;;
-        zoxide__subcmd__remove)
+        navigator__subcmd__remove)
             opts="-h -V --help --version [PATHS]..."
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]] ; then
                 COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
@@ -342,7 +342,7 @@ _zoxide() {
 }
 
 if [[ "${BASH_VERSINFO[0]}" -eq 4 && "${BASH_VERSINFO[1]}" -ge 4 || "${BASH_VERSINFO[0]}" -gt 4 ]]; then
-    complete -F _zoxide -o nosort -o bashdefault -o default zoxide
+    complete -F _navigator -o nosort -o bashdefault -o default navigator
 else
-    complete -F _zoxide -o bashdefault -o default zoxide
+    complete -F _navigator -o bashdefault -o default navigator
 fi

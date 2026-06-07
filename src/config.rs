@@ -12,7 +12,7 @@ pub fn data_dir() -> Result<PathBuf> {
         Some(path) => PathBuf::from(path),
         None => dirs::data_local_dir()
             .context("could not find data directory, please set _ZO_DATA_DIR manually")?
-            .join("zoxide"),
+            .join("navigator"),
     };
 
     ensure!(dir.is_absolute(), "_ZO_DATA_DIR must be an absolute path");

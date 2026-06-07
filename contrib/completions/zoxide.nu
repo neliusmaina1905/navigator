@@ -1,13 +1,13 @@
 module completions {
 
   # A smarter cd command for your terminal
-  export extern zoxide [
+  export extern navigator [
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Add a new directory or increment its rank
-  export extern "zoxide add" [
+  export extern "navigator add" [
     --score(-s): string       # The rank to increment the entry if it exists or initialize it with if it doesn't
     --help(-h)                # Print help
     --version(-V)             # Print version
@@ -15,103 +15,103 @@ module completions {
   ]
 
   # Edit the database
-  export extern "zoxide edit" [
+  export extern "navigator edit" [
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
-  export extern "zoxide edit decrement" [
-    --help(-h)                # Print help
-    --version(-V)             # Print version
-    path: string
-  ]
-
-  export extern "zoxide edit delete" [
+  export extern "navigator edit decrement" [
     --help(-h)                # Print help
     --version(-V)             # Print version
     path: string
   ]
 
-  export extern "zoxide edit increment" [
+  export extern "navigator edit delete" [
     --help(-h)                # Print help
     --version(-V)             # Print version
     path: string
   ]
 
-  export extern "zoxide edit reload" [
+  export extern "navigator edit increment" [
+    --help(-h)                # Print help
+    --version(-V)             # Print version
+    path: string
+  ]
+
+  export extern "navigator edit reload" [
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import entries from another application
-  export extern "zoxide import" [
+  export extern "navigator import" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from atuin
-  export extern "zoxide import atuin" [
+  export extern "navigator import atuin" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from autojump
-  export extern "zoxide import autojump" [
+  export extern "navigator import autojump" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from fasd
-  export extern "zoxide import fasd" [
+  export extern "navigator import fasd" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from z
-  export extern "zoxide import z" [
+  export extern "navigator import z" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from z.lua
-  export extern "zoxide import z.lua" [
+  export extern "navigator import z.lua" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
   # Import from zsh-z
-  export extern "zoxide import zsh-z" [
+  export extern "navigator import zsh-z" [
     --merge                   # Merge into existing database
     --help(-h)                # Print help
     --version(-V)             # Print version
   ]
 
-  def "nu-complete zoxide init shell" [] {
+  def "nu-complete navigator init shell" [] {
     [ "bash" "elvish" "fish" "nushell" "posix" "powershell" "tcsh" "xonsh" "zsh" ]
   }
 
-  def "nu-complete zoxide init hook" [] {
+  def "nu-complete navigator init hook" [] {
     [ "none" "prompt" "pwd" ]
   }
 
   # Generate shell configuration
-  export extern "zoxide init" [
-    --no-cmd                  # Prevents zoxide from defining the `z` and `zi` commands
+  export extern "navigator init" [
+    --no-cmd                  # Prevents navigator from defining the `z` and `zi` commands
     --cmd: string             # Changes the prefix of the `z` and `zi` commands
-    --hook: string@"nu-complete zoxide init hook" # Changes how often zoxide increments a directory's score
+    --hook: string@"nu-complete navigator init hook" # Changes how often navigator increments a directory's score
     --help(-h)                # Print help
     --version(-V)             # Print version
-    shell: string@"nu-complete zoxide init shell"
+    shell: string@"nu-complete navigator init shell"
   ]
 
   # Search for a directory in the database
-  export extern "zoxide query" [
+  export extern "navigator query" [
     --all(-a)                 # Show unavailable directories
     --interactive(-i)         # Use interactive selection
     --list(-l)                # List all matching directories
@@ -124,7 +124,7 @@ module completions {
   ]
 
   # Remove a directory from the database
-  export extern "zoxide remove" [
+  export extern "navigator remove" [
     --help(-h)                # Print help
     --version(-V)             # Print version
     ...paths: path

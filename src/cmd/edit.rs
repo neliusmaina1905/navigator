@@ -52,20 +52,20 @@ impl Edit {
                 // Interface
                 "--bind=\
 btab:up,\
-ctrl-r:reload(zoxide edit reload),\
-ctrl-d:reload(zoxide edit delete {2..}),\
-ctrl-w:reload(zoxide edit increment {2..}),\
-ctrl-s:reload(zoxide edit decrement {2..}),\
+ctrl-r:reload(navigator edit reload),\
+ctrl-d:reload(navigator edit delete {2..}),\
+ctrl-w:reload(navigator edit increment {2..}),\
+ctrl-s:reload(navigator edit decrement {2..}),\
 ctrl-z:ignore,\
 double-click:ignore,\
 enter:abort,\
-start:reload(zoxide edit reload),\
+start:reload(navigator edit reload),\
 tab:down",
                 "--cycle",
                 "--keep-right",
                 // Layout
                 "--border=sharp",
-                "--border-label=  zoxide-edit  ",
+                "--border-label=  navigator-edit  ",
                 "--header=\
 ctrl-r:reload   \tctrl-d:delete
 ctrl-w:increment\tctrl-s:decrement

@@ -1,5 +1,5 @@
 const completion: Fig.Spec = {
-  name: "zoxide",
+  name: "navigator",
   description: "A smarter cd command for your terminal",
   subcommands: [
     {
@@ -254,7 +254,7 @@ const completion: Fig.Spec = {
         },
         {
           name: "--hook",
-          description: "Changes how often zoxide increments a directory's score",
+          description: "Changes how often navigator increments a directory's score",
           isRepeatable: true,
           args: {
             name: "hook",
@@ -268,7 +268,7 @@ const completion: Fig.Spec = {
         },
         {
           name: "--no-cmd",
-          description: "Prevents zoxide from defining the `z` and `zi` commands",
+          description: "Prevents navigator from defining the `z` and `zi` commands",
         },
         {
           name: ["-h", "--help"],

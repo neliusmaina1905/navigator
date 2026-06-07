@@ -1,8 +1,8 @@
-#compdef zoxide
+#compdef navigator
 
 autoload -U is-at-least
 
-_zoxide() {
+_navigator() {
     typeset -A opt_args
     typeset -a _arguments_options
     local ret=1
@@ -19,14 +19,14 @@ _zoxide() {
 '--help[Print help]' \
 '-V[Print version]' \
 '--version[Print version]' \
-":: :_zoxide_commands" \
-"*::: :->zoxide" \
+":: :_navigator_commands" \
+"*::: :->navigator" \
 && ret=0
     case $state in
-    (zoxide)
+    (navigator)
         words=($line[1] "${words[@]}")
         (( CURRENT += 1 ))
-        curcontext="${curcontext%:*:*}:zoxide-command-$line[1]:"
+        curcontext="${curcontext%:*:*}:navigator-command-$line[1]:"
         case $line[1] in
             (add)
 _arguments "${_arguments_options[@]}" : \
@@ -45,7 +45,7 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 '-V[Print version]' \
 '--version[Print version]' \
-":: :_zoxide__subcmd__edit_commands" \
+":: :_navigator__subcmd__edit_commands" \
 "*::: :->edit" \
 && ret=0
 
@@ -53,7 +53,7 @@ _arguments "${_arguments_options[@]}" : \
     (edit)
         words=($line[1] "${words[@]}")
         (( CURRENT += 1 ))
-        curcontext="${curcontext%:*:*}:zoxide-edit-command-$line[1]:"
+        curcontext="${curcontext%:*:*}:navigator-edit-command-$line[1]:"
         case $line[1] in
             (decrement)
 _arguments "${_arguments_options[@]}" : \
@@ -101,7 +101,7 @@ _arguments "${_arguments_options[@]}" : \
 '--help[Print help]' \
 '-V[Print version]' \
 '--version[Print version]' \
-":: :_zoxide__subcmd__import_commands" \
+":: :_navigator__subcmd__import_commands" \
 "*::: :->import" \
 && ret=0
 
@@ -109,7 +109,7 @@ _arguments "${_arguments_options[@]}" : \
     (import)
         words=($line[1] "${words[@]}")
         (( CURRENT += 1 ))
-        curcontext="${curcontext%:*:*}:zoxide-import-command-$line[1]:"
+        curcontext="${curcontext%:*:*}:navigator-import-command-$line[1]:"
         case $line[1] in
             (atuin)
 _arguments "${_arguments_options[@]}" : \
@@ -172,8 +172,8 @@ esac
 (init)
 _arguments "${_arguments_options[@]}" : \
 '--cmd=[Changes the prefix of the \`z\` and \`zi\` commands]:CMD:_default' \
-'--hook=[Changes how often zoxide increments a directory'\''s score]:HOOK:(none prompt pwd)' \
-'--no-cmd[Prevents zoxide from defining the \`z\` and \`zi\` commands]' \
+'--hook=[Changes how often navigator increments a directory'\''s score]:HOOK:(none prompt pwd)' \
+'--no-cmd[Prevents navigator from defining the \`z\` and \`zi\` commands]' \
 '-h[Print help]' \
 '--help[Print help]' \
 '-V[Print version]' \
@@ -214,8 +214,8 @@ _arguments "${_arguments_options[@]}" : \
 esac
 }
 
-(( $+functions[_zoxide_commands] )) ||
-_zoxide_commands() {
+(( $+functions[_navigator_commands] )) ||
+_navigator_commands() {
     local commands; commands=(
 'add:Add a new directory or increment its rank' \
 'edit:Edit the database' \
@@ -224,45 +224,45 @@ _zoxide_commands() {
 'query:Search for a directory in the database' \
 'remove:Remove a directory from the database' \
     )
-    _describe -t commands 'zoxide commands' commands "$@"
+    _describe -t commands 'navigator commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__add_commands] )) ||
-_zoxide__subcmd__add_commands() {
+(( $+functions[_navigator__subcmd__add_commands] )) ||
+_navigator__subcmd__add_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide add commands' commands "$@"
+    _describe -t commands 'navigator add commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__edit_commands] )) ||
-_zoxide__subcmd__edit_commands() {
+(( $+functions[_navigator__subcmd__edit_commands] )) ||
+_navigator__subcmd__edit_commands() {
     local commands; commands=(
 'decrement:' \
 'delete:' \
 'increment:' \
 'reload:' \
     )
-    _describe -t commands 'zoxide edit commands' commands "$@"
+    _describe -t commands 'navigator edit commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__edit__subcmd__decrement_commands] )) ||
-_zoxide__subcmd__edit__subcmd__decrement_commands() {
+(( $+functions[_navigator__subcmd__edit__subcmd__decrement_commands] )) ||
+_navigator__subcmd__edit__subcmd__decrement_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide edit decrement commands' commands "$@"
+    _describe -t commands 'navigator edit decrement commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__edit__subcmd__delete_commands] )) ||
-_zoxide__subcmd__edit__subcmd__delete_commands() {
+(( $+functions[_navigator__subcmd__edit__subcmd__delete_commands] )) ||
+_navigator__subcmd__edit__subcmd__delete_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide edit delete commands' commands "$@"
+    _describe -t commands 'navigator edit delete commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__edit__subcmd__increment_commands] )) ||
-_zoxide__subcmd__edit__subcmd__increment_commands() {
+(( $+functions[_navigator__subcmd__edit__subcmd__increment_commands] )) ||
+_navigator__subcmd__edit__subcmd__increment_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide edit increment commands' commands "$@"
+    _describe -t commands 'navigator edit increment commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__edit__subcmd__reload_commands] )) ||
-_zoxide__subcmd__edit__subcmd__reload_commands() {
+(( $+functions[_navigator__subcmd__edit__subcmd__reload_commands] )) ||
+_navigator__subcmd__edit__subcmd__reload_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide edit reload commands' commands "$@"
+    _describe -t commands 'navigator edit reload commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import_commands] )) ||
-_zoxide__subcmd__import_commands() {
+(( $+functions[_navigator__subcmd__import_commands] )) ||
+_navigator__subcmd__import_commands() {
     local commands; commands=(
 'atuin:Import from atuin' \
 'autojump:Import from autojump' \
@@ -271,56 +271,56 @@ _zoxide__subcmd__import_commands() {
 'z.lua:Import from z.lua' \
 'zsh-z:Import from zsh-z' \
     )
-    _describe -t commands 'zoxide import commands' commands "$@"
+    _describe -t commands 'navigator import commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__atuin_commands] )) ||
-_zoxide__subcmd__import__subcmd__atuin_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__atuin_commands] )) ||
+_navigator__subcmd__import__subcmd__atuin_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import atuin commands' commands "$@"
+    _describe -t commands 'navigator import atuin commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__autojump_commands] )) ||
-_zoxide__subcmd__import__subcmd__autojump_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__autojump_commands] )) ||
+_navigator__subcmd__import__subcmd__autojump_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import autojump commands' commands "$@"
+    _describe -t commands 'navigator import autojump commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__fasd_commands] )) ||
-_zoxide__subcmd__import__subcmd__fasd_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__fasd_commands] )) ||
+_navigator__subcmd__import__subcmd__fasd_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import fasd commands' commands "$@"
+    _describe -t commands 'navigator import fasd commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__z_commands] )) ||
-_zoxide__subcmd__import__subcmd__z_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__z_commands] )) ||
+_navigator__subcmd__import__subcmd__z_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import z commands' commands "$@"
+    _describe -t commands 'navigator import z commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__z.lua_commands] )) ||
-_zoxide__subcmd__import__subcmd__z.lua_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__z.lua_commands] )) ||
+_navigator__subcmd__import__subcmd__z.lua_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import z.lua commands' commands "$@"
+    _describe -t commands 'navigator import z.lua commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__import__subcmd__zsh-z_commands] )) ||
-_zoxide__subcmd__import__subcmd__zsh-z_commands() {
+(( $+functions[_navigator__subcmd__import__subcmd__zsh-z_commands] )) ||
+_navigator__subcmd__import__subcmd__zsh-z_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide import zsh-z commands' commands "$@"
+    _describe -t commands 'navigator import zsh-z commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__init_commands] )) ||
-_zoxide__subcmd__init_commands() {
+(( $+functions[_navigator__subcmd__init_commands] )) ||
+_navigator__subcmd__init_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide init commands' commands "$@"
+    _describe -t commands 'navigator init commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__query_commands] )) ||
-_zoxide__subcmd__query_commands() {
+(( $+functions[_navigator__subcmd__query_commands] )) ||
+_navigator__subcmd__query_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide query commands' commands "$@"
+    _describe -t commands 'navigator query commands' commands "$@"
 }
-(( $+functions[_zoxide__subcmd__remove_commands] )) ||
-_zoxide__subcmd__remove_commands() {
+(( $+functions[_navigator__subcmd__remove_commands] )) ||
+_navigator__subcmd__remove_commands() {
     local commands; commands=()
-    _describe -t commands 'zoxide remove commands' commands "$@"
+    _describe -t commands 'navigator remove commands' commands "$@"
 }
 
-if [ "$funcstack[1]" = "_zoxide" ]; then
-    _zoxide "$@"
+if [ "$funcstack[1]" = "_navigator" ]; then
+    _navigator "$@"
 else
-    compdef _zoxide zoxide
+    compdef _navigator navigator
 fi
