@@ -1,4 +1,5 @@
 mod add;
+mod cleanup;
 mod cmd;
 mod edit;
 mod import;
@@ -18,6 +19,7 @@ impl Run for Cmd {
     fn run(&self) -> Result<()> {
         match self {
             Cmd::Add(cmd) => cmd.run(),
+            Cmd::Cleanup(cmd) => cmd.run(),
             Cmd::Edit(cmd) => cmd.run(),
             Cmd::Import(cmd) => cmd.run(),
             Cmd::Init(cmd) => cmd.run(),

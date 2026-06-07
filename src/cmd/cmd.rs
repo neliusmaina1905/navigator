@@ -42,6 +42,7 @@ https://github.com/ajeetdsouza/navigator
 )]
 pub enum Cmd {
     Add(Add),
+    Cleanup(Cleanup),
     Edit(Edit),
     Import(Import),
     Init(Init),
@@ -63,6 +64,30 @@ pub struct Add {
     /// doesn't
     #[clap(short, long)]
     pub score: Option<f64>,
+}
+
+/// Remove old or low-score directories from the database
+#[derive(Debug, Parser)]
+#[clap(
+    author,
+    help_template = HelpTemplate,
+)]
+pub struct Cleanup {
+    /// Show what would be removed without modifying the database
+    #[clap(long)]
+    pub dry_run: bool,
+
+    /// Remove directories with a score below this value
+    #[clap(long, value_name = "score")]
+    pub threshold: Option<f64>,
+
+    /// Remove directories not visited in the last N days
+    #[clap(long, value_name = "days")]
+    pub older_than: Option<u64>,
+
+    /// Skip the confirmation prompt
+    #[clap(long, short)]
+    pub yes: bool,
 }
 
 /// Edit the database
